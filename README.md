@@ -29,11 +29,10 @@ O comando mostra uma **Public Key** e uma **Private Key**. Guarde as duas.
 ## 3. Publicar a função que manda os avisos
 No terminal, dentro desta pasta:
 ```
-npm install -g supabase
-supabase login
-supabase link --project-ref SEU-PROJETO
-supabase secrets set VAPID_PUBLIC_KEY=... VAPID_PRIVATE_KEY=... VAPID_SUBJECT=mailto:seu@email.com CRON_SECRET=uma-senha-qualquer-longa
-supabase functions deploy send-reminders --no-verify-jwt
+npx supabase login
+npx supabase link --project-ref SEU-PROJETO
+npx supabase secrets set VAPID_PUBLIC_KEY=... VAPID_PRIVATE_KEY=... VAPID_SUBJECT=mailto:seu@email.com CRON_SECRET=uma-senha-qualquer-longa
+npx supabase functions deploy send-reminders --no-verify-jwt --use-api
 ```
 `SEU-PROJETO` é o "Project ref", que fica em Settings → General.
 `CRON_SECRET` pode ser qualquer senha. Ela só impede que outras pessoas chamem a função.

@@ -52,3 +52,10 @@ create policy "doses: dona" on public.doses
   for all using (user_id = auth.uid()) with check (user_id = auth.uid());
 create policy "push: dona" on public.push_subscriptions
   for all using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+-- Permissões (projetos novos do Supabase não liberam as tabelas automaticamente)
+grant usage on schema public to anon, authenticated, service_role;
+grant select, insert, update, delete
+  on public.meds, public.doses, public.push_subscriptions
+  to authenticated;
+grant all on all tables in schema public to service_role;
